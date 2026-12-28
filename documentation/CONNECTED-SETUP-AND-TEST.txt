@@ -1,0 +1,19 @@
+StudentRide Connected Backend Package (repair notes)
+
+The student portal pages have HTML versions. They use JavaScript to call PHP API endpoints; PHP is used for API/backend and admin pages.
+
+Setup: place this folder inside C:\xampp\htdocs. Start Apache and MySQL. Open phpMyAdmin, select/create studentride, import backend/database/schema.sql only for a fresh DB; for an existing DB import backend/database/student-auth-migration.sql (only once). Check backend/config/config.php DB credentials.
+
+URLs: http://localhost/StudentRide_Back-End/index.php, sign-up.html, login.html, admin-login.php.
+
+Added: public published-announcements feed from DB; student own registration and payment endpoints, schedule feed and student profile endpoints; converted user portal pages to HTML and added session guard JS. Archived/deleted announcements are excluded from public announcement feed. Admin API continues to archive announcement on DELETE.
+
+Important: This is a repair/integration pass, not a claim that every visual module has been exhaustively tested. Some user payment/profile/settings/home widgets may still show static UI or require additional wiring; test locally before using. Admin account is retained; do not overwrite backend/config/config.php.
+
+
+ADDITIONAL UPDATE — CHAT CONVERSATION CLEARING
+Import backend/database/message-conversation-clear-migration.sql in phpMyAdmin
+after selecting the existing studentride database. This creates only the small
+side-specific clear-marker table needed for Delete Conversation. Existing messages
+are retained; each side hides its own older conversation, and later messages appear
+as a fresh thread.

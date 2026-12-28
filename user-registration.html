@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration | StudentRide</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+
+            <a class="brand side-brand" href="user-home.html">
+                <span class="brand-mark">▦</span>
+                <span>
+                    <b>StudentRide</b>
+                    <small>USER PORTAL</small>
+                </span>
+            </a>
+
+            <nav class="side-nav">
+                <a href="user-home.html" data-page="home"><span>⌂</span><span class="nav-label">Home</span></a>
+
+                <a href="user-registration.html" data-page="registration"><span>▤</span><span class="nav-label">Registration</span></a>
+
+                <a href="user-payments.html" data-page="payments"><span>₱</span><span class="nav-label">Payments</span></a>
+
+                <a href="user-schedule.html" data-page="schedule"><span>◷</span><span class="nav-label">Schedule</span><span class="sr-nav-badge" data-nav-badge="schedule" hidden></span></a>
+
+                <a href="user-announcement.html" data-page="announcement"><span>♧</span><span class="nav-label">Announcements</span><span class="sr-nav-badge" data-nav-badge="announcements" hidden></span></a>
+                <a href="user-tracking.html" data-page="tracking"><span>⌖</span><span class="nav-label">Location</span></a>
+                <a href="user-messages.html" data-page="messages"><span>✉</span><span class="nav-label">Messages</span><span class="sr-nav-badge" data-nav-badge="messages" hidden></span></a>
+            </nav>
+
+            <div class="side-bottom"><a href="user-profile.html" data-page="profile"><span>◎</span><span class="nav-label">Profile</span></a><a href="user-settings.html" data-page="settings"><span>⚙</span><span class="nav-label">Settings</span></a></div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-area">
+
+            <!-- Top Navigation Bar -->
+            <header class="topbar">
+
+                <div class="mobile-brand">
+                    <a class="brand" href="user-home.html">
+                        <span class="brand-mark">▦</span>
+                        <b>StudentRide</b>
+                    </a>
+
+                    <button
+                        class="mobile-toggle"
+                        onclick="document.querySelector('.sidebar').classList.toggle('show')">
+                        ☰
+                    </button>
+                </div>
+
+                <div class="search-wrap">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        placeholder="Search students, trips, payments..."
+                        aria-label="Search">
+                </div>
+
+                <div class="top-user">
+                    <div>
+                        <b>Student</b>
+                        <small></small>
+                    </div>
+
+                    <a
+                        class="user-avatar"
+                        href="user-profile.html"
+                        aria-label="Open profile">
+                        JC
+                    </a>
+                </div>
+
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+
+                <div class="page-title">
+                    <div>
+                        <span class="eyebrow">STUDENT PORTAL</span>
+                        <h1>Student Registration</h1>
+                        <p>
+                            Register or review the details for your monthly ride service.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Existing registration is shown when the logged-in account already submitted. -->
+                <section class="panel form-panel" id="existing-registration-panel" hidden></section>
+
+                <!-- Registration Form -->
+                <section class="panel form-panel" id="registration-form-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Student Registration</h2>
+                            <p>
+                                Fill out the required information to register for the
+                                monthly multicab service.
+                            </p>
+                        </div>
+
+                        <span class="status status-blue">Step 1 of 1</span>
+                    </div>
+
+                    <form
+                        class="demo-form inner-form" data-backend-form>
+
+                        <h3>Personal information</h3>
+
+                        <div class="form-grid">
+
+                            <div>
+                                <label for="reg-name">Full name</label>
+                                <input
+                                    id="reg-name"
+                                    placeholder="Enter your full name"
+                                    required>
+                            </div>
+
+                            <div>
+                                <label for="student-id">Student ID</label>
+                                <input
+                                    id="student-id"
+                                    placeholder="Enter your student ID"
+                                    required>
+                            </div>
+
+                            <div>
+                                <label for="grade">School level / year level</label>
+                                <select id="grade" required>
+                                    <option value="">Select school level / year level</option>
+                                    <optgroup label="Junior High School">
+                                        <option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option>
+                                    </optgroup>
+                                    <optgroup label="Senior High School">
+                                        <option>Grade 11</option><option>Grade 12</option>
+                                    </optgroup>
+                                    <optgroup label="College">
+                                        <option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="section">Section</label>
+                                <input
+                                    id="section"
+                                    placeholder="Enter section"
+                                    required>
+                            </div>
+
+                            <div>
+                                <label for="sex">Sex</label>
+                                <select id="sex" name="sex" required><option value="">Select</option><option>Female</option><option>Male</option></select>
+                            </div>
+
+                            <div>
+                                <label for="contact">Contact number</label>
+                                <input
+                                    id="contact"
+                                    type="tel"
+                                    placeholder="09XX XXX XXXX"
+                                    required>
+                            </div>
+
+                            <div>
+                                <label for="school-year">School Year</label>
+                                <input id="school-year" name="school_year" placeholder="e.g. 2026-2027" required>
+                            </div>
+                            <div>
+                                <label for="guardian-email">Guardian Email</label>
+                                <input id="guardian-email" name="parent_email" type="email" placeholder="guardian@example.com" required>
+                            </div>
+                            <div>
+                                <label for="route-name">Route</label>
+                                <input id="route-name" name="route_name" placeholder="Enter assigned route" required>
+                            </div>
+                            <div>
+                                <label for="guardian">Guardian name</label>
+                                <input
+                                    id="guardian"
+                                    placeholder="Parent or guardian"
+                                    required>
+                            </div>
+
+                            <div class="full-field">
+                                <label for="address">Address / Pickup point</label>
+                                <input
+                                    id="address"
+                                    placeholder="Enter your pickup location"
+                                    required>
+                            </div>
+
+                            <div>
+                                <label for="trip">Preferred trip</label>
+                                <select id="trip" required>
+                                    <option value="">Select trip</option>
+                                    <option>Morning</option>
+                                    <option>Afternoon</option>
+                                    <option>All trips</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="month">Registration month</label>
+                                <select id="month" required>
+                                    <option value="">Choose month</option>
+                                    <option>October 2026</option>
+                                    <option>November 2026</option>
+                                    <option>December 2026</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <!-- Form Buttons -->
+                        <div class="form-actions">
+                            <button type="reset" class="btn btn-light">
+                                Clear form
+                            </button>
+
+                            <button type="submit" class="btn btn-primary">
+                                Submit registration →
+                            </button>
+                        </div>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+            <!-- Footer -->
+            <footer class="dashboard-footer">
+
+                <div class="footer-brand">
+                    <span class="brand-mark">▦</span>
+
+                    <span>
+                        <b>StudentRide</b>
+                        <small>Safe Rides, Brighter Futures.</small>
+                    </span>
+                </div>
+
+                <div>
+                    <b>Support</b>
+                    <a href="user-announcement.html">FAQ</a>
+                    <a href="user-settings.html">Contact Us</a>
+                    <a href="user-settings.html">Help Center</a>
+                </div>
+
+                <div>
+                    <b>Legal</b>
+                    <a
+                        href="#privacy"
+                        onclick="alert('Demo privacy information. No data is stored.'); return false;">
+                        Privacy Policy
+                    </a>
+
+                    <a
+                        href="#terms"
+                        onclick="alert('Demo terms of service.'); return false;">
+                        Terms &amp; Conditions
+                    </a>
+                </div>
+
+                <div>
+                    <b>Follow Us</b>
+
+                    <div class="socials">
+                        <a href="#facebook" aria-label="Facebook">f</a>
+                        <a href="#instagram" aria-label="Instagram">◎</a>
+                        <a href="#mail" aria-label="Email">✉</a>
+                    </div>
+                </div>
+
+                <small class="copyright">
+                    © 2026 StudentRide. All rights reserved.
+                </small>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script><script src="user-session.js"></script>
+<script>fetch('api/auth/student-me').then(r=>{if(!r.ok)location.href='login.html';return r.json()}).then(d=>{document.querySelectorAll('.top-user b').forEach(e=>e.textContent=d.student.name);document.querySelectorAll('.top-user small').forEach(e=>e.textContent=d.student.email)});</script>
+    <script src="public-registration.js"></script>
+
+<script src="student-session.js"></script>
+<script src="theme.js"></script><script>
+(()=>{const key='studentride-user-nav-seen-v1';let versions={};const active=document.querySelector('.side-nav a.active,[data-page].active');const pageKey=active?.dataset.page==='tracking'?'location':active?.dataset.page==='announcement'?'announcements':active?.dataset.page;const mark=(k)=>{if(versions[k]!==undefined){try{const s=JSON.parse(localStorage.getItem(key)||'{}');s[k]=String(versions[k]);localStorage.setItem(key,JSON.stringify(s));}catch(_){}}};document.querySelectorAll('.side-nav a[data-page],.side-nav a[href]').forEach(a=>a.addEventListener('click',()=>{const k=a.dataset.page==='tracking'?'location':a.dataset.page==='announcement'?'announcements':a.dataset.page;if(['schedule','announcements','messages'].includes(k))mark(k);}));const update=async()=>{try{const r=await fetch('api/student/nav-counts',{credentials:'same-origin',cache:'no-store'});if(!r.ok)return;const d=await r.json();versions=d._versions||{};let seen={};try{seen=JSON.parse(localStorage.getItem(key)||'{}')}catch(_){}if(['schedule','announcements','messages'].includes(pageKey)&&versions[pageKey]!==undefined){seen[pageKey]=String(versions[pageKey]);try{localStorage.setItem(key,JSON.stringify(seen))}catch(_){}}Object.entries(d).forEach(([k,v])=>{if(k.startsWith('_'))return;const e=document.querySelector(`[data-nav-badge="${k}"]`);if(!e)return;const n=Number(v)||0;const version=String(versions[k]??v);const isNew=seen[k]===undefined||String(seen[k])!==version;e.textContent=n>99?'99+':n;e.hidden=n===0||!isNew;});}catch(_){}};update();setInterval(update,15000);})();
+</script>
+</body>
+</html>

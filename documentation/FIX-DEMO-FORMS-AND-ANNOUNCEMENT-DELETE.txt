@@ -1,0 +1,6 @@
+Fix included:
+- Removed demo-form class from student login and sign-up forms so script.js no longer intercepts the real API submission with the Demo only alert.
+- Admin announcements now provide Archive (hides from student published feed) and Delete permanently (removes the database row).
+- Test signup with a NEW email; if email already exists, use login or check student_accounts.
+
+Database: no SQL migration required for these code fixes.

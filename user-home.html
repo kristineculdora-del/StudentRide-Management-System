@@ -1,0 +1,254 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | StudentRide</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="dashboard-body">
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <a class="brand side-brand" href="user-home.html">
+                <span class="brand-mark">▦</span>
+                <span>
+                    <b>StudentRide</b>
+                    <small>USER PORTAL</small>
+                </span>
+            </a>
+
+            <nav class="side-nav">
+                <a href="user-home.html" data-page="home"><span>⌂</span><span class="nav-label">Home</span></a>
+                <a href="user-registration.html" data-page="registration"><span>▤</span><span class="nav-label">Registration</span></a>
+                <a href="user-payments.html" data-page="payments"><span>₱</span><span class="nav-label">Payments</span></a>
+                <a href="user-schedule.html" data-page="schedule"><span>◷</span><span class="nav-label">Schedule</span><span class="sr-nav-badge" data-nav-badge="schedule" hidden></span></a>
+                <a href="user-announcement.html" data-page="announcement"><span>♧</span><span class="nav-label">Announcements</span><span class="sr-nav-badge" data-nav-badge="announcements" hidden></span></a>
+                <a href="user-tracking.html" data-page="tracking"><span>⌖</span><span class="nav-label">Location</span></a>
+                <a href="user-messages.html" data-page="messages"><span>✉</span><span class="nav-label">Messages</span><span class="sr-nav-badge" data-nav-badge="messages" hidden></span></a>
+            </nav>
+
+            <div class="side-bottom"><a href="user-profile.html" data-page="profile"><span>◎</span><span class="nav-label">Profile</span></a><a href="user-settings.html" data-page="settings"><span>⚙</span><span class="nav-label">Settings</span></a></div>
+        </aside>
+
+        <main class="main-area">
+            <header class="topbar">
+                <div class="mobile-brand">
+                    <a class="brand" href="user-home.html">
+                        <span class="brand-mark">▦</span>
+                        <b>StudentRide</b>
+                    </a>
+                    <button class="mobile-toggle"
+                        onclick="document.querySelector('.sidebar').classList.toggle('show')">☰</button>
+                </div>
+
+                <div class="search-wrap">
+                    <span>⌕</span>
+                    <input type="search"
+                        placeholder="Search students, trips, payments..."
+                        aria-label="Search">
+                </div>
+
+                <div class="top-user">
+                    <div>
+                        <b>Student</b>
+                        <small></small>
+                    </div>
+                    <a class="user-avatar" href="user-profile.html"
+                        aria-label="Open profile">JC</a>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="page-title">
+                    <div>
+                        <span class="eyebrow">STUDENT PORTAL</span>
+                        <h1>Dashboard</h1>
+                        <p>Your student ride overview at a glance.</p>
+                    </div>
+                </div>
+
+                <section class="welcome-banner">
+                    <div>
+                        <span class="banner-tag">WELCOME TO</span>
+                        <h2>StudentRide</h2>
+                        <p>Your safe and convenient ride to school.</p>
+                        <a class="btn btn-primary"
+                            href="user-registration.html">Start your registration →</a>
+                    </div>
+
+                    <div class="banner-art">
+                        <div class="banner-sun"></div>
+                        <div class="banner-hill"></div>
+                        <div class="mini-bus">
+                            <i></i>
+                            <i></i>
+                            <b>SR</b>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="dashboard-grid home-grid">
+
+                    <section class="panel trip-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Today's trips</h2>
+                                <p>Your scheduled ride information</p>
+                            </div>
+                            <span class="status status-green">On schedule</span>
+                        </div>
+
+                        <div class="trip-info">
+                            <span class="trip-symbol">☀</span>
+                            <div>
+                                <small>MORNING TRIP</small>
+                                <h3>6:45 AM</h3>
+                                <p>Katipunan Covered Court → Dapa, Surigao del Norte</p>
+                            </div>
+                            <span class="status status-green">Upcoming</span>
+                        </div>
+
+                        <div class="trip-info">
+                            <span class="trip-symbol afternoon">☼</span>
+                            <div>
+                                <small>AFTERNOON TRIP</small>
+                                <h3>4:30 PM</h3>
+                                <p>Dapa, Surigao del Norte → Katipunan Covered Court</p>
+                            </div>
+                            <span class="status status-blue">Scheduled</span>
+                        </div>
+
+                        <a class="text-link" href="user-schedule.html">
+                            View full schedule →
+                        </a>
+                    </section>
+
+                    <section class="panel announcements-mini">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Recent announcements</h2>
+                                <p>Important ride notices</p>
+                            </div>
+                            <a class="text-link" href="user-announcement.html">View all</a>
+                        </div>
+
+                        <div data-home-announcements><p class="muted">Loading published announcements…</p></div>
+                    </section>
+
+                    <section class="panel schedule-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Weekly schedule</h2>
+                                <p>Monday – Friday</p>
+                            </div>
+                            <a class="text-link" href="user-schedule.html">See details →</a>
+                        </div>
+
+                        <div class="schedule-row">
+                            <span>MON</span>
+                            <b>6:45 AM</b>
+                            <span class="status status-green">Morning</span>
+                        </div>
+
+                        <div class="schedule-row">
+                            <span>WED</span>
+                            <b>6:45 AM</b>
+                            <span class="status status-green">Morning</span>
+                        </div>
+
+                        <div class="schedule-row">
+                            <span>FRI</span>
+                            <b>4:30 PM</b>
+                            <span class="status status-blue">Afternoon</span>
+                        </div>
+                    </section>
+
+                    <section class="quick-links">
+                        <a class="quick-card" href="user-schedule.html">
+                            <span class="quick-icon blue">◷</span>
+                            <b>Schedules</b>
+                            <small>Check trip times</small>
+                            <span class="quick-arrow">→</span>
+                        </a>
+
+                        <a class="quick-card" href="user-registration.html">
+                            <span class="quick-icon purple">▤</span>
+                            <b>Registration</b>
+                            <small>View your details</small>
+                            <span class="quick-arrow">→</span>
+                        </a>
+
+                        <a class="quick-card" href="user-payments.html">
+                            <span class="quick-icon green">₱</span>
+                            <b>Payment</b>
+                            <small>Check account balance</small>
+                            <span class="quick-arrow">→</span>
+                        </a>
+
+                        <a class="quick-card" href="user-announcement.html">
+                            <span class="quick-icon orange">♧</span>
+                            <b>Announcements</b>
+                            <small>Read latest updates</small>
+                            <span class="quick-arrow">→</span>
+                        </a>
+                    </section>
+
+                </div>
+            </div>
+
+            <footer class="dashboard-footer">
+                <div class="footer-brand">
+                    <span class="brand-mark">▦</span>
+                    <span>
+                        <b>StudentRide</b>
+                        <small>Safe Rides, Brighter Futures.</small>
+                    </span>
+                </div>
+
+                <div>
+                    <b>Support</b>
+                    <a href="user-announcement.html">FAQ</a>
+                    <a href="user-settings.html">Contact Us</a>
+                    <a href="user-settings.html">Help Center</a>
+                </div>
+
+                <div>
+                    <b>Legal</b>
+                    <a href="#privacy"
+                        onclick="alert('Demo privacy information. No data is stored.');return false">Privacy Policy</a>
+                    <a href="#terms"
+                        onclick="alert('Demo terms of service.');return false">Terms & Conditions</a>
+                </div>
+
+                <div>
+                    <b>Follow Us</b>
+                    <div class="socials">
+                        <a href="#facebook" aria-label="Facebook">f</a>
+                        <a href="#instagram" aria-label="Instagram">◎</a>
+                        <a href="#mail" aria-label="Email">✉</a>
+                    </div>
+                </div>
+
+                <small class="copyright">
+                    © 2026 StudentRide. All rights reserved.
+                </small>
+            </footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script><script src="user-session.js"></script>
+<script>fetch('api/auth/student-me').then(r=>{if(!r.ok)location.href='login.html';return r.json()}).then(d=>{document.querySelectorAll('.top-user b').forEach(e=>e.textContent=d.student.name);document.querySelectorAll('.top-user small').forEach(e=>e.textContent=d.student.email)});</script>
+<script src="student-session.js"></script>
+
+<script>
+(()=>{const box=document.querySelector('[data-home-announcements]');if(!box)return;const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));fetch('api/public/announcements',{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(({data=[]})=>{box.innerHTML='';if(!data.length){box.innerHTML='<p class="muted">No published announcements right now.</p>';return;}data.slice(0,3).forEach(a=>{const el=document.createElement('div');el.className='notice-mini';el.innerHTML=`<span class="notice-icon">!</span><span><b>${esc(a.title)}</b><small>${esc(a.category||'Announcement')}</small></span><small>${new Date(String(a.created_at).replace(' ','T')).toLocaleDateString()}</small>`;box.append(el);});}).catch(()=>box.innerHTML='<p class="muted">Announcements unavailable.</p>');})();
+</script>
+<script src="theme.js"></script><script>
+(()=>{const key='studentride-user-nav-seen-v1';let versions={};const active=document.querySelector('.side-nav a.active,[data-page].active');const pageKey=active?.dataset.page==='tracking'?'location':active?.dataset.page==='announcement'?'announcements':active?.dataset.page;const mark=(k)=>{if(versions[k]!==undefined){try{const s=JSON.parse(localStorage.getItem(key)||'{}');s[k]=String(versions[k]);localStorage.setItem(key,JSON.stringify(s));}catch(_){}}};document.querySelectorAll('.side-nav a[data-page],.side-nav a[href]').forEach(a=>a.addEventListener('click',()=>{const k=a.dataset.page==='tracking'?'location':a.dataset.page==='announcement'?'announcements':a.dataset.page;if(['schedule','announcements','messages'].includes(k))mark(k);}));const update=async()=>{try{const r=await fetch('api/student/nav-counts',{credentials:'same-origin',cache:'no-store'});if(!r.ok)return;const d=await r.json();versions=d._versions||{};let seen={};try{seen=JSON.parse(localStorage.getItem(key)||'{}')}catch(_){}if(['schedule','announcements','messages'].includes(pageKey)&&versions[pageKey]!==undefined){seen[pageKey]=String(versions[pageKey]);try{localStorage.setItem(key,JSON.stringify(seen))}catch(_){}}Object.entries(d).forEach(([k,v])=>{if(k.startsWith('_'))return;const e=document.querySelector(`[data-nav-badge="${k}"]`);if(!e)return;const n=Number(v)||0;const version=String(versions[k]??v);const isNew=seen[k]===undefined||String(seen[k])!==version;e.textContent=n>99?'99+':n;e.hidden=n===0||!isNew;});}catch(_){}};update();setInterval(update,15000);})();
+</script>
+</body>
+</html>

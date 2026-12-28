@@ -1,0 +1,3 @@
+StudentRide payment interface update. Only user-payments.html, student-payments.js, and payment-ui.css were changed.
+The existing payment API still submits Cash/GCash requests for Admin verification. Live GCash checkout is not connected; it requires an onboarded merchant account and payment gateway credentials/webhook. TikTok PayLater is not a general standalone payment option for StudentRide; it is a TikTok Shop checkout payment method.
+No SQL migration is required for these UI changes. Preserve backend/config/config.php.

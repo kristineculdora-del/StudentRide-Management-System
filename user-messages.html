@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Messages | StudentRide</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <a class="brand side-brand" href="user-home.html">
+                <span class="brand-mark">▦</span>
+
+                <span>
+                    <b>StudentRide</b>
+                    <small>USER PORTAL</small>
+                </span>
+            </a>
+
+            <nav class="side-nav">
+                <a href="user-home.html" data-page="home"><span>⌂</span><span class="nav-label">Home</span></a>
+                <a href="user-registration.html" data-page="registration"><span>▤</span><span class="nav-label">Registration</span></a>
+                <a href="user-payments.html" data-page="payments"><span>₱</span><span class="nav-label">Payments</span></a>
+                <a href="user-schedule.html" data-page="schedule"><span>◷</span><span class="nav-label">Schedule</span><span class="sr-nav-badge" data-nav-badge="schedule" hidden></span></a>
+                <a href="user-announcement.html" data-page="announcement"><span>♧</span><span class="nav-label">Announcements</span><span class="sr-nav-badge" data-nav-badge="announcements" hidden></span></a>
+                <a href="user-tracking.html" data-page="tracking"><span>⌖</span><span class="nav-label">Location</span></a>
+                <a href="user-messages.html" data-page="messages" class="active"><span>✉</span><span class="nav-label">Messages</span><span class="sr-nav-badge" data-nav-badge="messages" hidden></span></a>
+            </nav>
+
+            <div class="side-bottom"><a href="user-profile.html" data-page="profile"><span>◎</span><span class="nav-label">Profile</span></a><a href="user-settings.html" data-page="settings"><span>⚙</span><span class="nav-label">Settings</span></a></div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-area">
+
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="search-wrap message-search-wrap">
+                    <span>⌕</span>
+                    <input id="student-message-search" type="search" placeholder="Search messages..." aria-label="Search messages">
+                </div>
+                <div class="top-user">
+                    <b>Student</b>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+
+                <div class="page-title">
+                    <div>
+                        <span class="eyebrow">STUDENT PORTAL</span>
+
+                        <h1>Messages</h1>
+
+                        <p>
+                            Chat with your StudentRide administrator.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Chat Section -->
+                <section class="chat-shell student-chat">
+
+                    <!-- Chat Contacts -->
+                    <aside class="chat-contacts">
+
+                        <div class="chat-contact-heading">
+                            <h3>Conversation</h3>
+                            <span class="online-dot">● Admin</span>
+                        </div>
+
+                        <button class="chat-contact active" type="button">
+
+                            <span class="chat-avatar" id="student-admin-contact-avatar">SR</span>
+
+                            <span>
+                                <b>StudentRide Admin</b>
+                                <small>Administrator</small>
+                            </span>
+
+                        </button>
+
+                    </aside>
+
+                    <!-- Chat Conversation -->
+                    <section class="chat-conversation">
+
+                        <!-- Conversation Header -->
+                        <header class="chat-conversation-head">
+
+                            <div class="chat-person">
+
+                                <button
+                                    class="chat-avatar-button"
+                                    id="student-admin-avatar-button"
+                                    type="button"
+                                    aria-label="View administrator profile">
+
+                                    <span
+                                        class="chat-avatar"
+                                        id="student-admin-avatar">
+                                        SR
+                                    </span>
+
+                                </button>
+
+                                <div>
+                                    <b>StudentRide Admin</b>
+                                    <small>Administrator</small>
+                                </div>
+                                <div class="chat-menu-wrap">
+                                    <button type="button" class="chat-menu-trigger" id="student-chat-menu-trigger" aria-label="Conversation options" aria-expanded="false">⋮</button>
+                                    <div class="chat-menu" id="student-chat-menu" hidden><button type="button" id="student-delete-conversation">Delete Conversation</button></div>
+                                </div>
+
+                            </div>
+
+                        </header>
+
+                        <!-- Message Thread -->
+                        <div class="chat-thread" id="message-list">
+                            Loading messages…
+                        </div>
+
+                        <!-- Message Form -->
+                        <form id="message-form" class="chat-compose">
+
+                            <input
+                                name="message"
+                                required
+                                placeholder="Write a message…"
+                                autocomplete="off">
+
+                            <button class="btn btn-primary" type="submit">
+                                Send
+                            </button>
+
+                        </form>
+
+                        <p
+                            id="message-status"
+                            class="chat-status"
+                            role="status">
+                        </p>
+
+                    </section>
+
+                </section>
+
+                <!-- Administrator Profile Modal -->
+                <div class="profile-modal" id="student-admin-modal" hidden>
+
+                    <div class="profile-modal-card">
+
+                        <button
+                            class="modal-close"
+                            data-close-admin-profile
+                            type="button">
+                            ×
+                        </button>
+
+                        <div id="student-admin-profile-content">
+                            Loading administrator profile…
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Footer -->
+            <footer class="dashboard-footer">
+
+                <div class="footer-brand">
+
+                    <span class="brand-mark">▦</span>
+
+                    <span>
+                        <b>StudentRide</b>
+                        <small>Safe Rides, Brighter Futures.</small>
+                    </span>
+
+                </div>
+
+                <div>
+                    <b>Support</b>
+                    <a href="user-announcement.html">FAQ</a>
+                    <a href="user-settings.html">Contact Us</a>
+                    <a href="user-settings.html">Help Center</a>
+                </div>
+
+                <div>
+                    <b>Legal</b>
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms &amp; Conditions</a>
+                </div>
+
+                <div>
+                    <b>Follow Us</b>
+
+                    <div class="socials">
+                        <a href="#facebook">f</a>
+                        <a href="#instagram">◎</a>
+                        <a href="#mail">✉</a>
+                    </div>
+                </div>
+
+                <small class="copyright">
+                    © 2026 StudentRide. All rights reserved.
+                </small>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="student-session.js"></script>
+    <script src="theme.js"></script>
+    <script src="user-messages.js"></script>
+
+<script>
+(()=>{const key='studentride-user-nav-seen-v1';let versions={};const active=document.querySelector('.side-nav a.active,[data-page].active');const pageKey=active?.dataset.page==='tracking'?'location':active?.dataset.page==='announcement'?'announcements':active?.dataset.page;const mark=(k)=>{if(versions[k]!==undefined){try{const s=JSON.parse(localStorage.getItem(key)||'{}');s[k]=String(versions[k]);localStorage.setItem(key,JSON.stringify(s));}catch(_){}}};document.querySelectorAll('.side-nav a[data-page],.side-nav a[href]').forEach(a=>a.addEventListener('click',()=>{const k=a.dataset.page==='tracking'?'location':a.dataset.page==='announcement'?'announcements':a.dataset.page;if(['schedule','announcements','messages'].includes(k))mark(k);}));const update=async()=>{try{const r=await fetch('api/student/nav-counts',{credentials:'same-origin',cache:'no-store'});if(!r.ok)return;const d=await r.json();versions=d._versions||{};let seen={};try{seen=JSON.parse(localStorage.getItem(key)||'{}')}catch(_){}if(['schedule','announcements','messages'].includes(pageKey)&&versions[pageKey]!==undefined){seen[pageKey]=String(versions[pageKey]);try{localStorage.setItem(key,JSON.stringify(seen))}catch(_){}}Object.entries(d).forEach(([k,v])=>{if(k.startsWith('_'))return;const e=document.querySelector(`[data-nav-badge="${k}"]`);if(!e)return;const n=Number(v)||0;const version=String(versions[k]??v);const isNew=seen[k]===undefined||String(seen[k])!==version;e.textContent=n>99?'99+':n;e.hidden=n===0||!isNew;});}catch(_){}};update();setInterval(update,15000);})();
+</script>
+</body>
+</html>

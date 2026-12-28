@@ -1,0 +1,9 @@
+Settings additions in this repair:
+- Student and admin password-change API validates current password and stores a secure password hash.
+- Appearance theme preference (light/dark) is persisted in browser localStorage and shared across pages on this browser.
+- Student can dismiss an announcement individually; it remains published for other users/admin. Migration creates student_notification_dismissals.
+- Admin schedule save updates trip records through existing API; user schedule feed reads active trips.
+
+Import backend/database/student-auth-migration.sql again ONLY if the new dismissal table is not yet present. Existing CREATE TABLE IF NOT EXISTS is safe. Avoid re-importing schema.sql into an existing database.
+
+Logout confirmation: student and admin logout now ask for confirmation before clearing the session. Choosing Cancel keeps the current session.

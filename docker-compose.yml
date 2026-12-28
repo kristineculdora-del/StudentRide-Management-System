@@ -1,0 +1,20 @@
+services:
+  studentride-api:
+    build:
+      context: ./fastapi
+      dockerfile: Dockerfile
+
+    container_name: studentride-python-api
+
+    ports:
+      - "8000:8000"
+
+    environment:
+      DB_HOST: host.docker.internal
+      DB_PORT: 3306
+      DB_NAME: studentride
+      DB_USER: root
+      DB_PASSWORD: ""
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

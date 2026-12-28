@@ -1,0 +1,86 @@
+CREATE DATABASE IF NOT EXISTS studentride CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE studentride;
+CREATE TABLE IF NOT EXISTS admins (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, full_name VARCHAR(140) NOT NULL,
+ email VARCHAR(190) NOT NULL UNIQUE, password_hash VARCHAR(255) NOT NULL,
+ role ENUM('super_admin','admin') NOT NULL DEFAULT 'admin', phone VARCHAR(40) NULL, is_active TINYINT(1) NOT NULL DEFAULT 1,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS students (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, student_no VARCHAR(60) NOT NULL UNIQUE,
+ first_name VARCHAR(100) NOT NULL, last_name VARCHAR(100) NOT NULL, grade_level VARCHAR(30) NULL, section VARCHAR(80) NULL,
+ school_year VARCHAR(20) NULL, parent_name VARCHAR(150) NULL, parent_phone VARCHAR(40) NULL,
+ parent_email VARCHAR(190) NULL, pickup_address TEXT NULL, route_name VARCHAR(100) NULL,
+ status ENUM('active','inactive') NOT NULL DEFAULT 'active', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS registrations (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, student_id BIGINT UNSIGNED NULL,
+ student_name VARCHAR(200) NOT NULL, student_no VARCHAR(60) NULL, grade_level VARCHAR(30) NULL, section VARCHAR(80) NULL, school_year VARCHAR(20) NULL, preferred_trip VARCHAR(30) NULL, registration_month CHAR(7) NULL, parent_name VARCHAR(150) NULL,
+ parent_phone VARCHAR(40) NULL, parent_email VARCHAR(190) NULL, route_name VARCHAR(100) NULL, pickup_address TEXT NULL, monthly_fare DECIMAL(10,2) NOT NULL DEFAULT 1100.00,
+ status ENUM('pending','approved','rejected') NOT NULL DEFAULT 'pending', submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ reviewed_at DATETIME NULL, reviewed_by BIGINT UNSIGNED NULL,
+ CONSTRAINT fk_reg_student FOREIGN KEY(student_id) REFERENCES students(id) ON DELETE SET NULL,
+ CONSTRAINT fk_reg_admin FOREIGN KEY(reviewed_by) REFERENCES admins(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS payments (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, student_id BIGINT UNSIGNED NOT NULL,
+ amount DECIMAL(10,2) NOT NULL, payment_method ENUM('cash','gcash','bank_transfer','other') NOT NULL,
+ reference_no VARCHAR(100) NULL, payment_date DATE NOT NULL, billing_month CHAR(7) NOT NULL,
+ status ENUM('paid','partial','unpaid','void') NOT NULL DEFAULT 'paid', notes TEXT NULL,
+ recorded_by BIGINT UNSIGNED NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(student_id) REFERENCES students(id), FOREIGN KEY(recorded_by) REFERENCES admins(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS trips (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, trip_name VARCHAR(100) NOT NULL,
+ trip_period ENUM('morning','noon','afternoon') NOT NULL, departure_time TIME NOT NULL,
+ pickup_location VARCHAR(255) NULL, dropoff_location VARCHAR(255) NULL, route_name VARCHAR(100) NULL,
+ trip_date DATE NULL, is_active TINYINT(1) NOT NULL DEFAULT 1,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS attendance (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, student_id BIGINT UNSIGNED NOT NULL,
+ trip_id BIGINT UNSIGNED NULL, attendance_date DATE NOT NULL,
+ trip_period ENUM('morning','noon','afternoon') NOT NULL,
+ status ENUM('present','absent','late','excused') NOT NULL,
+ remarks VARCHAR(255) NULL, recorded_by BIGINT UNSIGNED NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE KEY uq_attendance(student_id,attendance_date,trip_period),
+ FOREIGN KEY(student_id) REFERENCES students(id), FOREIGN KEY(trip_id) REFERENCES trips(id) ON DELETE SET NULL,
+ FOREIGN KEY(recorded_by) REFERENCES admins(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS announcements (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, title VARCHAR(180) NOT NULL,
+ body TEXT NOT NULL, category VARCHAR(60) NOT NULL DEFAULT 'general',
+ status ENUM('draft','published','archived') NOT NULL DEFAULT 'published',
+ publish_at DATETIME NULL, created_by BIGINT UNSIGNED NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ FOREIGN KEY(created_by) REFERENCES admins(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS system_settings (
+ setting_key VARCHAR(100) PRIMARY KEY, setting_value JSON NOT NULL,
+ updated_by BIGINT UNSIGNED NULL, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ FOREIGN KEY(updated_by) REFERENCES admins(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS audit_logs (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, admin_id BIGINT UNSIGNED NULL,
+ action VARCHAR(80) NOT NULL, entity VARCHAR(80) NOT NULL, entity_id BIGINT UNSIGNED NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(admin_id) REFERENCES admins(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS student_accounts (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, full_name VARCHAR(180) NOT NULL, email VARCHAR(190) NOT NULL UNIQUE, password_hash VARCHAR(255) NOT NULL, student_id BIGINT UNSIGNED NULL, grade_level VARCHAR(30) NULL, section VARCHAR(80) NULL, school_year VARCHAR(20) NULL, parent_name VARCHAR(150) NULL, parent_phone VARCHAR(40) NULL, pickup_address TEXT NULL, is_active TINYINT(1) NOT NULL DEFAULT 1, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ CONSTRAINT fk_account_student FOREIGN KEY(student_id) REFERENCES students(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+ALTER TABLE registrations ADD COLUMN IF NOT EXISTS account_email VARCHAR(190) NULL;
+
+CREATE TABLE IF NOT EXISTS student_notification_dismissals (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ student_account_id BIGINT UNSIGNED NOT NULL,
+ announcement_id BIGINT UNSIGNED NOT NULL,
+ dismissed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE KEY uq_student_notice (student_account_id, announcement_id),
+ CONSTRAINT fk_notice_student FOREIGN KEY(student_account_id) REFERENCES student_accounts(id) ON DELETE CASCADE,
+ CONSTRAINT fk_notice_announcement FOREIGN KEY(announcement_id) REFERENCES announcements(id) ON DELETE CASCADE
+) ENGINE=InnoDB;

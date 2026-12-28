@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | StudentRide</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+
+            <a class="brand side-brand" href="user-home.html">
+                <span class="brand-mark">▦</span>
+
+                <span>
+                    <b>StudentRide</b>
+                    <small>USER PORTAL</small>
+                </span>
+            </a>
+
+            <nav class="side-nav">
+                <a href="user-home.html" data-page="home"><span>⌂</span><span class="nav-label">Home</span></a>
+
+                <a href="user-registration.html" data-page="registration"><span>▤</span><span class="nav-label">Registration</span></a>
+
+                <a href="user-payments.html" data-page="payments"><span>₱</span><span class="nav-label">Payments</span></a>
+
+                <a href="user-schedule.html" data-page="schedule"><span>◷</span><span class="nav-label">Schedule</span><span class="sr-nav-badge" data-nav-badge="schedule" hidden></span></a>
+
+                <a href="user-announcement.html" data-page="announcement"><span>♧</span><span class="nav-label">Announcements</span><span class="sr-nav-badge" data-nav-badge="announcements" hidden></span></a>
+                <a href="user-tracking.html" data-page="tracking"><span>⌖</span><span class="nav-label">Location</span></a>
+                <a href="user-messages.html" data-page="messages"><span>✉</span><span class="nav-label">Messages</span><span class="sr-nav-badge" data-nav-badge="messages" hidden></span></a>
+            </nav>
+
+            <div class="side-bottom"><a href="user-profile.html" data-page="profile"><span>◎</span><span class="nav-label">Profile</span></a>
+                                     <a href="user-settings.html" data-page="settings"><span>⚙</span><span class="nav-label">Settings</span></a></div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-area">
+
+            <!-- Top Navigation Bar -->
+            <header class="topbar">
+
+                <div class="mobile-brand">
+                    <a class="brand" href="user-home.html">
+                        <span class="brand-mark">▦</span>
+                        <b>StudentRide</b>
+                    </a>
+
+                    <button
+                        class="mobile-toggle"
+                        onclick="document.querySelector('.sidebar').classList.toggle('show')">
+                        ☰
+                    </button>
+                </div>
+
+                <div class="search-wrap">
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        placeholder="Search students, trips, payments..."
+                        aria-label="Search">
+                </div>
+
+                <div class="top-user">
+                    <div>
+                        <b>Student</b>
+                        <small></small>
+                    </div>
+
+                    <a
+                        class="user-avatar"
+                        href="user-profile.html"
+                        aria-label="Open profile">
+                        JC
+                    </a>
+                </div>
+
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+
+                <div class="page-title">
+                    <div>
+                        <span class="eyebrow">STUDENT PORTAL</span>
+                        <h1>My Profile</h1>
+                        <p>
+                            Manage your personal information and student details.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Profile Layout -->
+                <section class="profile-layout">
+
+                    <!-- Profile Summary Card -->
+                    <article class="panel profile-card">
+
+                        <label class="profile-avatar" id="student-profile-avatar-wrap" for="student-profile-photo" style="cursor:pointer;overflow:hidden"><span id="student-profile-avatar">--</span><input type="file" id="student-profile-photo" accept="image/png,image/jpeg,image/webp" hidden></label><small class="muted">Click the circle to change your photo</small>
+
+                        <h2 id="student-profile-name">Loading profile…</h2>
+
+                        <p class="muted" id="student-profile-id">Student account</p>
+
+                        <span class="status status-green">
+                            Active student
+                        </span>
+
+                        <div class="profile-divider"></div>
+
+                        <p class="profile-label">EMAIL ADDRESS</p>
+                        <b id="student-profile-email">Loading…</b>
+
+                        <p class="profile-label">ACCOUNT TYPE</p>
+                        <b>Student portal</b>
+
+                        <button
+                            class="btn btn-light btn-full"
+                            id="view-account-details" type="button">
+                            View account details
+                        </button>
+
+                    </article>
+
+                    <!-- Personal and School Details -->
+                    <article class="panel details-card">
+
+                        <div class="panel-heading">
+
+                            <div>
+                                <h2>Personal &amp; school details</h2>
+                                <p>Your saved profile information</p>
+                            </div>
+
+                            <span class="muted">Edit details below</span>
+
+                        </div>
+
+                        <!-- Personal and school details are edited directly in this area -->
+                        <form id="profile-edit" class="inline-profile-edit">
+                            <div class="details-grid">
+                                <label><small>FULL NAME</small><input id="edit-name" required></label>
+                                <label><small>EMAIL ADDRESS</small><input id="edit-email" type="email" required></label>
+                                <label><small>SCHOOL LEVEL / YEAR LEVEL</small><select id="edit-year-level"><option value="">Select school level / year level</option><optgroup label="Junior High School"><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option></optgroup><optgroup label="Senior High School"><option>Grade 11</option><option>Grade 12</option></optgroup><optgroup label="College"><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></optgroup></select></label>
+                                <label><small>SEX</small><select id="edit-sex"><option value="">Select sex</option><option value="Male">Male</option><option value="Female">Female</option></select></label>
+                                <label><small>SECTION</small><input id="edit-section"></label>
+                                <label><small>SCHOOL YEAR</small><input id="edit-school-year" placeholder="e.g. 2026-2027"></label>
+                                <label><small>GUARDIAN</small><input id="edit-guardian"></label>
+<label><small>GUARDIAN EMAIL</small><input id="edit-guardian-email" type="email"></label>
+<label><small>ROUTE</small><input id="edit-route"></label>
+                                <label><small>CONTACT NUMBER</small><input id="edit-contact"></label>
+                                <label><small>ADDRESS</small><input id="edit-address"></label>
+                                <div><small>STUDENT ID</small><b id="profile-student-id">—</b></div>
+                                <div><small>GRADUATING STATUS</small><b id="profile-graduating">—</b></div>
+                            </div>
+                            <button class="btn btn-primary btn-small" type="submit">Save changes</button>
+                        </form>
+                    </article>
+
+                </section>
+
+            </div>
+
+            <!-- Footer -->
+            <footer class="dashboard-footer">
+
+                <div class="footer-brand">
+                    <span class="brand-mark">▦</span>
+
+                    <span>
+                        <b>StudentRide</b>
+                        <small>Safe Rides, Brighter Futures.</small>
+                    </span>
+                </div>
+
+                <div>
+                    <b>Support</b>
+                    <a href="user-announcement.html">FAQ</a>
+                    <a href="user-settings.html">Contact Us</a>
+                    <a href="user-settings.html">Help Center</a>
+                </div>
+
+                <div>
+                    <b>Legal</b>
+
+                    <a
+                        href="#privacy"
+                        onclick="alert('Demo privacy information. No data is stored.'); return false;">
+                        Privacy Policy
+                    </a>
+
+                    <a
+                        href="#terms"
+                        onclick="alert('Demo terms of service.'); return false;">
+                        Terms &amp; Conditions
+                    </a>
+                </div>
+
+                <div>
+                    <b>Follow Us</b>
+
+                    <div class="socials">
+                        <a href="#facebook" aria-label="Facebook">f</a>
+                        <a href="#instagram" aria-label="Instagram">◎</a>
+                        <a href="#mail" aria-label="Email">✉</a>
+                    </div>
+                </div>
+
+                <small class="copyright">
+                    © 2026 StudentRide. All rights reserved.
+                </small>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+<script src="user-session.js"></script>
+<script>
+fetch('api/auth/student-me').then(r=>{if(!r.ok)location.href='login.html';return r.json()}).then(d=>{document.querySelectorAll('.top-user b').forEach(e=>e.textContent=d.student.name);document.querySelectorAll('.top-user small').forEach(e=>e.textContent=d.student.email)}).catch(()=>{});
+</script>
+<script src="student-session.js"></script>
+<script>
+(async()=>{
+ const api=async(url,opts={})=>{const r=await fetch(url,{credentials:'same-origin',...opts,headers:{'Content-Type':'application/json',...(opts.headers||{})}});const d=await r.json();if(!r.ok)throw Error(d.error||'Unable to load profile');return d};
+ try{
+  const {profile:p}=await api('api/student/profile');const name=p.full_name||'Student',email=p.email||'';
+  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.value=value??''};
+  document.getElementById('student-profile-name').textContent=name;document.getElementById('student-profile-email').textContent=email;
+  document.getElementById('student-profile-avatar').textContent=name.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();
+  if(p.profile_image){const w=document.getElementById('student-profile-avatar-wrap');w.style.backgroundImage=`url("${p.profile_image}")`;w.style.backgroundSize='cover';w.style.backgroundPosition='center';document.getElementById('student-profile-avatar').hidden=true;document.querySelectorAll('.top-user .user-avatar').forEach(av=>{av.textContent='';av.style.backgroundImage=`url("${p.profile_image}")`;av.style.backgroundSize='cover';av.style.backgroundPosition='center'})}
+  set('edit-name',name);set('edit-email',email);set('edit-sex',p.sex);set('edit-year-level',p.grade_level);set('edit-section',p.section);set('edit-school-year',p.school_year);set('edit-guardian',p.parent_name);set('edit-guardian-email',p.parent_email);set('edit-route',p.route_name);set('edit-contact',p.parent_phone);set('edit-address',p.pickup_address);
+  document.getElementById('profile-student-id').textContent=p.student_no||'Not assigned';
+  const grad=document.getElementById('profile-graduating');const yearSelect=document.getElementById('edit-year-level');if(grad)grad.textContent=p.grade_level==='4th Year'||Number(p.graduating)===1?'Graduating':'Not Graduating';yearSelect?.addEventListener('change',()=>{if(grad)grad.textContent=yearSelect.value==='4th Year'?'Graduating':'Not Graduating'});
+
+  const photoInput=document.getElementById('student-profile-photo');
+  const applyStudentPhoto=(path)=>{
+    const wrap=document.getElementById('student-profile-avatar-wrap');
+    const initials=document.getElementById('student-profile-avatar');
+    if(wrap){wrap.style.backgroundImage=`url("${path}")`;wrap.style.backgroundSize='cover';wrap.style.backgroundPosition='center';}
+    if(initials)initials.hidden=true;
+    document.querySelectorAll('.top-user .user-avatar').forEach(av=>{
+      av.textContent='';av.style.backgroundImage=`url("${path}")`;av.style.backgroundSize='cover';av.style.backgroundPosition='center';
+      av.style.backgroundRepeat='no-repeat';
+    });
+  };
+  if(p.profile_image)applyStudentPhoto(p.profile_image);
+  photoInput?.addEventListener('change',async()=>{
+    const file=photoInput.files?.[0];if(!file)return;
+    if(!['image/jpeg','image/png','image/webp'].includes(file.type)){alert('Please choose a JPG, PNG, or WEBP image.');photoInput.value='';return;}
+    if(file.size>3*1024*1024){alert('Image must be 3 MB or smaller.');photoInput.value='';return;}
+    const formData=new FormData();formData.append('photo',file);
+    try{
+      const response=await fetch('api/student/photo',{method:'POST',credentials:'same-origin',body:formData});
+      const result=await response.json();if(!response.ok)throw Error(result.error||'Unable to upload profile photo.');
+      applyStudentPhoto(result.profile_image+'?v='+Date.now());
+      alert('Profile photo updated successfully.');
+    }catch(error){alert(error.message);}
+    finally{photoInput.value='';}
+  });
+
+    document.getElementById('profile-edit').addEventListener('submit',async e=>{e.preventDefault();try{
+   const payload={full_name:document.getElementById('edit-name').value.trim(),email:document.getElementById('edit-email').value.trim(),grade_level:document.getElementById('edit-year-level').value,section:document.getElementById('edit-section').value.trim(),school_year:document.getElementById('edit-school-year').value.trim(),parent_name:document.getElementById('edit-guardian').value.trim(),parent_email:document.getElementById('edit-guardian-email').value.trim(),route_name:document.getElementById('edit-route').value.trim(),parent_phone:document.getElementById('edit-contact').value.trim(),pickup_address:document.getElementById('edit-address').value.trim(),sex:document.getElementById('edit-sex').value};
+   const result=await api('api/student/profile',{method:'PUT',body:JSON.stringify(payload)});
+   document.getElementById('student-profile-name').textContent=payload.full_name;document.getElementById('student-profile-email').textContent=payload.email;document.querySelectorAll('.top-user b').forEach(x=>x.textContent=payload.full_name);document.querySelectorAll('.top-user small').forEach(x=>x.textContent=payload.email);grad.textContent=result.graduating?'Graduating':'Not Graduating';alert('Profile updated successfully.');
+  }catch(err){alert(err.message)}});
+  document.getElementById('view-account-details')?.addEventListener('click',()=>document.querySelector('.details-card')?.scrollIntoView({behavior:'smooth',block:'center'}));
+ }catch(e){location.replace('login.html')}
+})();
+</script>
+
+<script src="theme.js"></script>
+<script>
+(()=>{const key='studentride-user-nav-seen-v1';let versions={};const active=document.querySelector('.side-nav a.active,[data-page].active');const pageKey=active?.dataset.page==='tracking'?'location':active?.dataset.page==='announcement'?'announcements':active?.dataset.page;const mark=(k)=>{if(versions[k]!==undefined){try{const s=JSON.parse(localStorage.getItem(key)||'{}');s[k]=String(versions[k]);localStorage.setItem(key,JSON.stringify(s));}catch(_){}}};document.querySelectorAll('.side-nav a[data-page],.side-nav a[href]').forEach(a=>a.addEventListener('click',()=>{const k=a.dataset.page==='tracking'?'location':a.dataset.page==='announcement'?'announcements':a.dataset.page;if(['schedule','announcements','messages'].includes(k))mark(k);}));const update=async()=>{try{const r=await fetch('api/student/nav-counts',{credentials:'same-origin',cache:'no-store'});if(!r.ok)return;const d=await r.json();versions=d._versions||{};let seen={};try{seen=JSON.parse(localStorage.getItem(key)||'{}')}catch(_){}if(['schedule','announcements','messages'].includes(pageKey)&&versions[pageKey]!==undefined){seen[pageKey]=String(versions[pageKey]);try{localStorage.setItem(key,JSON.stringify(seen))}catch(_){}}Object.entries(d).forEach(([k,v])=>{if(k.startsWith('_'))return;const e=document.querySelector(`[data-nav-badge="${k}"]`);if(!e)return;const n=Number(v)||0;const version=String(versions[k]??v);const isNew=seen[k]===undefined||String(seen[k])!==version;e.textContent=n>99?'99+':n;e.hidden=n===0||!isNew;});}catch(_){}};update();setInterval(update,15000);})();
+</script>
+</body>
+</html>

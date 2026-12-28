@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Settings | StudentRide</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-body">
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <a class="brand side-brand" href="user-home.html">
+                <span class="brand-mark">▦</span>
+                <span>
+                    <b>StudentRide</b>
+                    <small>USER PORTAL</small>
+                </span>
+            </a>
+
+            <nav class="side-nav">
+                <a href="user-home.html" data-page="home"><span>⌂</span><span class="nav-label">Home</span></a>
+                <a href="user-registration.html" data-page="registration"><span>▤</span><span class="nav-label">Registration</span></a>
+                <a href="user-payments.html" data-page="payments"><span>₱</span><span class="nav-label">Payments</span></a>
+                <a href="user-schedule.html" data-page="schedule"><span>◷</span><span class="nav-label">Schedule</span><span class="sr-nav-badge" data-nav-badge="schedule" hidden></span></a>
+                <a href="user-announcement.html" data-page="announcement"><span>♧</span><span class="nav-label">Announcements</span><span class="sr-nav-badge" data-nav-badge="announcements" hidden></span></a>
+                <a href="user-tracking.html" data-page="tracking"><span>⌖</span><span class="nav-label">Location</span></a>
+                <a href="user-messages.html" data-page="messages"><span>✉</span><span class="nav-label">Messages</span><span class="sr-nav-badge" data-nav-badge="messages" hidden></span></a>
+            </nav>
+
+            <div class="side-bottom"><a href="user-profile.html" data-page="profile"><span>◎</span><span class="nav-label">Profile</span></a><a href="user-settings.html" data-page="settings"><span>⚙</span><span class="nav-label">Settings</span></a></div>
+        </aside>
+
+        <main class="main-area">
+            <header class="topbar">
+                <div class="mobile-brand">
+                    <a class="brand" href="user-home.html">
+                        <span class="brand-mark">▦</span>
+                        <b>StudentRide</b>
+                    </a>
+
+                    <button class="mobile-toggle"
+                        onclick="document.querySelector('.sidebar').classList.toggle('show')">
+                        ☰
+                    </button>
+                </div>
+
+                <div class="search-wrap">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        placeholder="Search students, trips, payments..."
+                        aria-label="Search"
+                    >
+                </div>
+
+                <div class="top-user">
+                    <div>
+                        <b>Student</b>
+                        <small></small>
+                    </div>
+                    <a class="user-avatar" href="user-profile.html" aria-label="Open profile">
+                        JC
+                    </a>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="page-title">
+                    <div>
+                        <span class="eyebrow">STUDENT PORTAL</span>
+                        <h1>System Settings</h1>
+                        <p>Configure notifications, account preferences, and demo security options.</p>
+                    </div>
+                </div>
+
+                <div class="settings-grid">
+                    <section class="panel settings-card">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Alert preferences</h2>
+                                <p>Choose the updates you want to see.</p>
+                            </div>
+                            <span class="quick-icon blue">♧</span>
+                        </div>
+
+                        <label class="setting-row">
+                            <span>
+                                <b>SMS trip alerts</b>
+                                <small>Receive reminders about upcoming trips.</small>
+                            </span>
+                            <input type="checkbox" checked class="switch">
+                        </label>
+
+                        <label class="setting-row">
+                            <span>
+                                <b>Email receipts & statements</b>
+                                <small>Receive sample payment notifications.</small>
+                            </span>
+                            <input type="checkbox" checked class="switch">
+                        </label>
+
+                        <label class="setting-row">
+                            <span>
+                                <b>Announcement updates</b>
+                                <small>Get notified about schedule changes.</small>
+                            </span>
+                            <input type="checkbox" checked class="switch">
+                        </label>
+                    </section>
+
+                    <section class="panel settings-card">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Account security</h2>
+                                <p>Review your demo account settings.</p>
+                            </div>
+                            <span class="quick-icon green">♙</span>
+                        </div>
+
+                        <div class="security-row">
+                            <span>
+                                <b>Registered email</b>
+                                <small></small>
+                            </span>
+                            <span class="status status-green">Verified</span>
+                        </div>
+
+                        <button class="btn btn-light btn-full"
+                            onclick="studentChangePassword()">
+                            Change password
+                        </button>
+
+                        <button class="btn btn-danger btn-full"
+                            onclick="if(confirm('Make sure you want to log out of StudentRide?')) studentLogout()">
+                            Sign out of portal
+                        </button>
+                    </section>
+                </div>
+
+                <section class="panel preferences-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Display preferences</h2>
+                            <p>Personalize your dashboard view.</p>
+                        </div>
+                    </div>
+
+                    <label class="setting-row">
+                        <span>
+                            <b>Compact layout</b>
+                            <small>Use a tighter spacing on dashboard cards.</small>
+                        </span>
+                        <input
+                            type="checkbox"
+                            class="switch"
+                            onchange="document.body.classList.toggle('compact',this.checked)"
+                        >
+                    </label>
+
+                    <label class="setting-row">
+                        <span>
+                            <b>Show sample data note</b>
+                            <small>Display the front-end demo reminder.</small>
+                        </span>
+                        <input
+                            type="checkbox"
+                            class="switch"
+                            checked
+                            onchange="document.querySelectorAll('.demo-note,.table-footnote').forEach(e=>e.hidden=!this.checked)"
+                        >
+                    </label>
+
+                    <button class="btn btn-primary" onclick="saveStudentSettings()">Save settings</button>
+                    <button class="btn btn-light" onclick="StudentRideTheme.set('dark')">Dark mode</button>
+                    <button class="btn btn-light" onclick="StudentRideTheme.set('light')">Light mode</button>
+                </section>
+            </div>
+
+            <footer class="dashboard-footer">
+                <div class="footer-brand">
+                    <span class="brand-mark">▦</span>
+                    <span>
+                        <b>StudentRide</b>
+                        <small>Safe Rides, Brighter Futures.</small>
+                    </span>
+                </div>
+
+                <div>
+                    <b>Support</b>
+                    <a href="user-announcement.html">FAQ</a>
+                    <a href="user-settings.html">Contact Us</a>
+                    <a href="user-settings.html">Help Center</a>
+                </div>
+
+                <div>
+                    <b>Legal</b>
+                    <a href="#privacy"
+                        onclick="alert('Demo privacy information. No data is stored.');return false">
+                        Privacy Policy
+                    </a>
+                    <a href="#terms"
+                        onclick="alert('Demo terms of service.');return false">
+                        Terms & Conditions
+                    </a>
+                </div>
+
+                <div>
+                    <b>Follow Us</b>
+                    <div class="socials">
+                        <a href="#facebook" aria-label="Facebook">f</a>
+                        <a href="#instagram" aria-label="Instagram">◎</a>
+                        <a href="#mail" aria-label="Email">✉</a>
+                    </div>
+                </div>
+
+                <small class="copyright">
+                    © 2026 StudentRide. All rights reserved.
+                </small>
+            </footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script><script src="user-session.js"></script>
+<script>fetch('api/auth/student-me').then(r=>{if(!r.ok)location.href='login.html';return r.json()}).then(d=>{document.querySelectorAll('.top-user b').forEach(e=>e.textContent=d.student.name);document.querySelectorAll('.top-user small').forEach(e=>e.textContent=d.student.email)});</script>
+<script src="student-session.js"></script>
+<script src="theme.js"></script><script>
+function studentChangePassword(){const current=prompt('Current password:');if(current===null)return;const next=prompt('New password (at least 8 characters):');if(next===null)return;const confirmNew=prompt('Confirm new password:');if(confirmNew!==next){alert('Passwords do not match.');return;}fetch('api/auth/student-change-password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({current_password:current,new_password:next})}).then(r=>r.json().then(x=>{if(!r.ok)throw Error(x.error||'Unable to change password');alert('Password successfully changed.');})).catch(e=>alert(e.message));}
+function saveStudentSettings(){const compact=document.querySelector('.preferences-panel .switch');if(compact)document.body.classList.toggle('compact',compact.checked);const theme=StudentRideTheme.get();localStorage.setItem('studentride-compact',compact?.checked?'1':'0');alert('Settings saved. Your theme preference is saved automatically.');}
+</script><script>
+(()=>{const key='studentride-user-nav-seen-v1';let versions={};const active=document.querySelector('.side-nav a.active,[data-page].active');const pageKey=active?.dataset.page==='tracking'?'location':active?.dataset.page==='announcement'?'announcements':active?.dataset.page;const mark=(k)=>{if(versions[k]!==undefined){try{const s=JSON.parse(localStorage.getItem(key)||'{}');s[k]=String(versions[k]);localStorage.setItem(key,JSON.stringify(s));}catch(_){}}};document.querySelectorAll('.side-nav a[data-page],.side-nav a[href]').forEach(a=>a.addEventListener('click',()=>{const k=a.dataset.page==='tracking'?'location':a.dataset.page==='announcement'?'announcements':a.dataset.page;if(['schedule','announcements','messages'].includes(k))mark(k);}));const update=async()=>{try{const r=await fetch('api/student/nav-counts',{credentials:'same-origin',cache:'no-store'});if(!r.ok)return;const d=await r.json();versions=d._versions||{};let seen={};try{seen=JSON.parse(localStorage.getItem(key)||'{}')}catch(_){}if(['schedule','announcements','messages'].includes(pageKey)&&versions[pageKey]!==undefined){seen[pageKey]=String(versions[pageKey]);try{localStorage.setItem(key,JSON.stringify(seen))}catch(_){}}Object.entries(d).forEach(([k,v])=>{if(k.startsWith('_'))return;const e=document.querySelector(`[data-nav-badge="${k}"]`);if(!e)return;const n=Number(v)||0;const version=String(versions[k]??v);const isNew=seen[k]===undefined||String(seen[k])!==version;e.textContent=n>99?'99+':n;e.hidden=n===0||!isNew;});}catch(_){}};update();setInterval(update,15000);})();
+</script>
+</body>
+</html>

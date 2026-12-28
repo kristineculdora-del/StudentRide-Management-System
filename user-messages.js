@@ -1,0 +1,23 @@
+(()=> {
+ const list=document.getElementById('message-list'),form=document.getElementById('message-form'),status=document.getElementById('message-status'),search=document.getElementById('student-message-search');
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const api=async(path,options={})=>{const r=await fetch(path,{credentials:'same-origin',...options});const d=await r.json();if(!r.ok)throw Error(d.error||'Unable to complete request');return d};
+ async function load(){const d=await api('api/student/messages');const rows=(d.data||[]).slice().reverse();list.innerHTML=rows.map(m=>`<div class="chat-message ${m.sender_role==='student'?'sent':'received'}"><small>${m.sender_role==='student'?'You':'StudentRide Admin'} · ${new Date(String(m.created_at).replace(' ','T')).toLocaleString()}</small><p>${esc(m.message)}</p></div>`).join('')||'<div class="chat-empty">No messages yet. Send a message to your administrator.</div>';filterMessages();list.scrollTop=list.scrollHeight}
+ function filterMessages(){const q=(search?.value||'').trim().toLowerCase();list.querySelectorAll('.chat-message').forEach(row=>row.hidden=!!q&&!row.innerText.toLowerCase().includes(q));}
+ form.addEventListener('submit',async e=>{e.preventDefault();const input=form.elements.message;if(!input.value.trim())return;const button=form.querySelector('button');button.disabled=true;try{await api('api/student/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:input.value.trim()})});input.value='';status.textContent='Message sent.';await load()}catch(e){status.textContent=e.message}finally{button.disabled=false}});
+
+ search?.addEventListener('input',filterMessages);
+ const menuTrigger=document.getElementById('student-chat-menu-trigger'),menu=document.getElementById('student-chat-menu');
+ menuTrigger?.addEventListener('click',()=>{menu.hidden=!menu.hidden;menuTrigger.setAttribute('aria-expanded',String(!menu.hidden));});
+ document.addEventListener('click',e=>{if(!e.target.closest('.chat-menu-wrap')&&menu){menu.hidden=true;menuTrigger?.setAttribute('aria-expanded','false');}});
+ document.getElementById('student-delete-conversation')?.addEventListener('click',async()=>{
+   if(!confirm('Delete this conversation from your view? The administrator will still have their conversation history.'))return;
+   try{await api('api/student/messages/clear',{method:'POST'});menu.hidden=true;await load();status.textContent='Conversation deleted. A new conversation will start when either side sends a message.';}
+   catch(error){status.textContent=error.message;}
+ });
+ async function loadAdminAvatar(){try{const d=await api('api/student/admin-profile'),p=d.profile||{};if(!p.profile_image)return;const url=esc(p.profile_image);const html=`<img src="${url}" alt="Administrator profile picture" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;const header=document.getElementById('student-admin-avatar');if(header)header.innerHTML=html;const contact=document.getElementById('student-admin-contact-avatar');if(contact)contact.innerHTML=html;}catch(_){}}
+ const avatarButton=document.getElementById('student-admin-avatar-button');
+ avatarButton?.addEventListener('click',async()=>{const modal=document.getElementById('student-admin-modal'),content=document.getElementById('student-admin-profile-content');modal.hidden=false;content.textContent='Loading administrator profile…';try{const d=await api('api/student/admin-profile');const p=d.profile||{};const photo=p.profile_image?`<img class="chat-profile-photo" src="${esc(p.profile_image)}" alt="Administrator profile picture">`:`<div class="chat-profile-photo initials">${esc((p.full_name||'Admin').split(/\\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase())}</div>`;content.innerHTML=`<div class="chat-profile-summary">${photo}<h2>${esc(p.full_name||'Administrator')}</h2><p>StudentRide Administrator</p></div><div class="chat-profile-details">${[['Full name',p.full_name],['Email',p.email],['Phone',p.phone],['Role',p.role]].map(([k,v])=>`<div><small>${k.toUpperCase()}</small><b>${esc(v||'Not provided')}</b></div>`).join('')}</div>`}catch(e){content.textContent=e.message}});
+ document.getElementById('student-admin-modal')?.addEventListener('click',e=>{if(e.target.id==='student-admin-modal'||e.target.closest('[data-close-admin-profile]'))e.currentTarget.hidden=true});
+ loadAdminAvatar();load().catch(e=>status.textContent=e.message);setInterval(()=>{load().catch(()=>{});loadAdminAvatar()},7000);
+})();

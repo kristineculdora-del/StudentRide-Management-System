@@ -1,0 +1,6 @@
+(()=>{const api=async p=>{const r=await fetch(new URL('api/'+p,document.baseURI),{credentials:'same-origin'});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Session error');return d;};api('auth/student-me').then(async({student})=>{
+ document.querySelectorAll('.top-user b').forEach(e=>e.textContent=student.name);
+ document.querySelectorAll('.top-user small').forEach(e=>e.textContent=student.email);
+ document.querySelectorAll('.user-avatar').forEach(e=>e.textContent=student.name.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase());
+ try{const r=await fetch(new URL('api/student/profile',document.baseURI),{credentials:'same-origin'});const d=await r.json();if(r.ok&&d.profile?.profile_image){document.querySelectorAll('.user-avatar').forEach(e=>{e.textContent='';e.style.backgroundImage=`url("${d.profile.profile_image}")`;e.style.backgroundSize='cover';e.style.backgroundPosition='center';e.style.backgroundRepeat='no-repeat';});}}catch(_){}
+ }).catch(()=>location.replace('login.html'));document.querySelectorAll('[data-logout],.logout-link').forEach(el=>el.addEventListener('click',async e=>{e.preventDefault();await fetch(new URL('api/auth/student-logout',document.baseURI),{method:'POST',credentials:'same-origin'});location.href='login.html';}));})();

@@ -1,0 +1,11 @@
+STUDENT ACCOUNT + ADMIN INTEGRATION
+
+1) Import backend/database/student-auth-migration.sql in phpMyAdmin after your existing schema is installed.
+2) Preserve backend/config/config.php.
+3) Open http://localhost/StudentRide_Front-End/sign-up.php to create a student account.
+4) Log in at /login.php. Student pages are PHP-protected and redirect to login when signed out.
+5) Submit ride registration while logged in. The application is stored in registrations with the student account email.
+6) Admin reviews the application in Admin Registration. Approval creates a students record and links it to the student account by email.
+7) Admin login remains separate at /admin-login.php. Student accounts cannot authenticate as admins.
+
+Note: The student sign-up form creates the login account. Ride application details are submitted separately through the existing User Registration page.

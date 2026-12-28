@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payments | StudentRide</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="payment-ui.css">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+
+            <a class="brand side-brand" href="user-home.html">
+                <span class="brand-mark">▦</span>
+
+                <span>
+                    <b>StudentRide</b>
+                    <small>USER PORTAL</small>
+                </span>
+            </a>
+
+            <nav class="side-nav">
+                <a href="user-home.html" data-page="home"><span>⌂</span><span class="nav-label">Home</span></a>
+
+                <a href="user-registration.html" data-page="registration"><span>▤</span><span class="nav-label">Registration</span></a>
+
+                <a href="user-payments.html" data-page="payments"><span>₱</span><span class="nav-label">Payments</span></a>
+
+                <a href="user-schedule.html" data-page="schedule"><span>◷</span><span class="nav-label">Schedule</span><span class="sr-nav-badge" data-nav-badge="schedule" hidden></span></a>
+
+                <a href="user-announcement.html" data-page="announcement"><span>♧</span><span class="nav-label">Announcements</span><span class="sr-nav-badge" data-nav-badge="announcements" hidden></span></a>
+                <a href="user-tracking.html" data-page="tracking"><span>⌖</span><span class="nav-label">Location</span></a>
+                <a href="user-messages.html" data-page="messages"><span>✉</span><span class="nav-label">Messages</span><span class="sr-nav-badge" data-nav-badge="messages" hidden></span></a>
+            </nav>
+
+            <div class="side-bottom"><a href="user-profile.html" data-page="profile"><span>◎</span><span class="nav-label">Profile</span></a><a href="user-settings.html" data-page="settings"><span>⚙</span><span class="nav-label">Settings</span></a></div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-area">
+
+            <!-- Top Navigation Bar -->
+            <header class="topbar">
+
+                <div class="mobile-brand">
+                    <a class="brand" href="user-home.html">
+                        <span class="brand-mark">▦</span>
+                        <b>StudentRide</b>
+                    </a>
+
+                    <button
+                        class="mobile-toggle"
+                        onclick="document.querySelector('.sidebar').classList.toggle('show')">
+                        ☰
+                    </button>
+                </div>
+
+                <div class="search-wrap">
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        placeholder="Search students, trips, payments..."
+                        aria-label="Search">
+                </div>
+
+                <div class="top-user">
+                    <div>
+                        <b>Student</b>
+                        <small></small>
+                    </div>
+
+                    <a
+                        class="user-avatar"
+                        href="user-profile.html"
+                        aria-label="Open profile">
+                        JC
+                    </a>
+                </div>
+
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+
+                <div class="page-title">
+                    <div>
+                        <span class="eyebrow">STUDENT PORTAL</span>
+                        <h1>Payments</h1>
+                        <p>
+                            Submit payment requests and review your actual payment history.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Payment overview -->
+                <section class="payment-hero">
+                    <div class="payment-hero-copy">
+                        <span class="payment-kicker">STUDENT PAYMENT CENTER</span>
+                        <h2>Payments, made simple.</h2>
+                        <p>Review your payment records and submit a payment for Admin verification.</p>
+                    </div>
+                    <div class="payment-hero-mark" aria-hidden="true">₱</div>
+                </section>
+
+                <section class="payment-metrics" aria-label="Payment totals">
+                    <article class="payment-metric"><span class="metric-icon paid-icon">✓</span><div><small>Confirmed paid</small><strong id="student-total-paid">₱0.00</strong><span>Verified by Admin</span></div></article>
+                    <article class="payment-metric"><span class="metric-icon pending-icon">◷</span><div><small>Partial payments</small><strong id="student-total-pending">₱0.00</strong><span>Partial payment requests</span></div></article>
+                    <article class="payment-metric"><span class="metric-icon total-icon">₱</span><div><small>Cash advance</small><strong id="student-total-submitted">₱0.00</strong><span>Advance payments submitted</span></div></article>
+                </section>
+
+                <section class="payment-metrics" aria-label="Attendance based fare" style="margin-top:18px">
+                    <article class="payment-metric"><span class="metric-icon total-icon">₱</span><div><small>Ride days this month</small><strong id="bill-ride-days">0</strong><span>₱70 per weekday ride day</span></div></article>
+                    <article class="payment-metric"><span class="metric-icon paid-icon">✓</span><div><small>Monthly ride charges</small><strong id="bill-charges">₱0.00</strong><span>Based on Present + Actually rode</span></div></article>
+                    <article class="payment-metric"><span class="metric-icon pending-icon">◷</span><div><small>Remaining balance</small><strong id="bill-balance">₱0.00</strong><span id="bill-credit">Advance credit: ₱0.00</span></div></article>
+                </section>
+                <section class="payment-workspace">
+                    <div class="payment-form-panel">
+                        <div class="payment-section-heading"><span class="payment-step">01</span><div><h2>Make a payment request</h2><p>Choose your preferred payment method.</p></div></div>
+                        <form id="student-payment-form" class="payment-form">
+                            <div class="payment-fields-row">
+                                <label>Amount to pay <span class="required-mark">*</span><div class="amount-field"><span>₱</span><input name="amount" type="number" min="1" step="0.01" placeholder="0.00" required></div></label>
+                                <label>Billing month <span class="required-mark">*</span><input name="billing_month" type="month" required><small class="muted">Choose the month you are paying for. You may pay part of the balance or advance for a future month.</small></label>
+                            </div>
+                            <label>Payment type <span class="required-mark">*</span><select name="payment_type" required><option value="partial">Partial payment</option><option value="advance">Cash advance</option><option value="full">Full monthly payment</option></select></label>
+                            <label class="payment-method-label">Payment method <span class="required-mark">*</span></label>
+                            <div class="payment-method-options">
+                                <label class="payment-method-card"><input type="radio" name="payment_method" value="gcash" required><span class="method-brand gcash-brand">G</span><span class="method-card-text"><strong>GCash</strong><small>Wallet transfer</small></span><span class="method-radio"></span></label>
+                                <label class="payment-method-card"><input type="radio" name="payment_method" value="cash" required><span class="method-brand cash-brand">₱</span><span class="method-card-text"><strong>Cash</strong><small>Pay in person</small></span><span class="method-radio"></span></label>
+                            </div>
+                            <div class="payment-instructions gcash-instructions" id="gcash-instructions" hidden>
+                                <div class="instruction-icon">G</div><div><strong>Pay using GCash</strong><p>Use the official GCash number or QR provided by your StudentRide administrator. After sending, enter the transaction reference below. This page currently records and requests verification—it does not initiate a live GCash checkout.</p></div>
+                            </div>
+                            <div class="payment-instructions cash-instructions" id="cash-instructions" hidden>
+                                <div class="instruction-icon cash-instruction-icon">₱</div><div><strong>Cash payment</strong><p>Hand the amount to your StudentRide administrator/collector. Submit this request so it appears in your payment history; Admin will mark it paid after receiving the cash.</p></div>
+                            </div>
+                            <label id="gcash-ref-wrap" class="reference-field" hidden>GCash transaction/reference number <span class="required-mark">*</span><input name="reference_no" type="text" placeholder="Enter transaction reference"></label>
+                            <button class="payment-submit-button" type="submit"><span>Submit payment request</span><span aria-hidden="true">→</span></button>
+                            <p class="payment-form-message" id="student-payment-message" role="status" aria-live="polite"></p>
+                            <p class="payment-security-note"><span>🔒</span> Your payment record is saved securely and remains pending until Admin verifies it.</p>
+                        </form>
+                    </div>
+                    <aside class="payment-side-panel">
+                        <span class="side-panel-label">PAYMENT GUIDE</span><h3>How it works</h3>
+                        <ol class="payment-steps"><li><span>1</span><div><strong>Choose a method</strong><small>Select GCash or Cash.</small></div></li><li><span>2</span><div><strong>Complete payment</strong><small>Transfer to official GCash details or hand over cash.</small></div></li><li><span>3</span><div><strong>Submit details</strong><small>Enter the reference for GCash, then submit.</small></div></li><li><span>4</span><div><strong>Wait for confirmation</strong><small>Admin reviews and updates your payment status.</small></div></li></ol>
+                        <div class="payment-help-card"><strong>Need payment details?</strong><p>Ask your StudentRide administrator for the official GCash QR/number and current amount due.</p></div>
+                    </aside>
+                </section>
+
+                <!-- Payment History -->
+                <section class="panel table-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Payment history</h2>
+                            <p>Your submitted payments and verification status</p>
+                        </div>
+
+                        <button
+                            class="btn btn-light btn-small"
+                            onclick="window.print()">
+                            Print summary ↗
+                        </button>
+                    </div>
+
+                    <div class="table-scroll">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Payment period</th>
+                                    <th>Payment type</th>
+                                    <th>Method</th>
+                                    <th>Date paid</th>
+                                    <th>Amount</th>
+                                    <th>Reference</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="student-payment-history"><tr><td colspan="6">Loading payment records…</td></tr></tbody>
+                        </table>
+
+                    </div>
+
+                    <p class="table-footnote">
+                        Only payments confirmed by Admin are marked Paid. GCash checkout is not directly integrated in this version.
+                    </p>
+
+                </section>
+
+            </div>
+
+            <!-- Footer -->
+            <footer class="dashboard-footer">
+
+                <div class="footer-brand">
+                    <span class="brand-mark">▦</span>
+
+                    <span>
+                        <b>StudentRide</b>
+                        <small>Safe Rides, Brighter Futures.</small>
+                    </span>
+                </div>
+
+                <div>
+                    <b>Support</b>
+                    <a href="user-announcement.html">FAQ</a>
+                    <a href="user-settings.html">Contact Us</a>
+                    <a href="user-settings.html">Help Center</a>
+                </div>
+
+                <div>
+                    <b>Legal</b>
+
+                    <a
+                        href="#privacy"
+                        onclick="alert('Demo privacy information. No data is stored.'); return false;">
+                        Privacy Policy
+                    </a>
+
+                    <a
+                        href="#terms"
+                        onclick="alert('Demo terms of service.'); return false;">
+                        Terms &amp; Conditions
+                    </a>
+                </div>
+
+                <div>
+                    <b>Follow Us</b>
+
+                    <div class="socials">
+                        <a href="#facebook" aria-label="Facebook">f</a>
+                        <a href="#instagram" aria-label="Instagram">◎</a>
+                        <a href="#mail" aria-label="Email">✉</a>
+                    </div>
+                </div>
+
+                <small class="copyright">
+                    © 2026 StudentRide. All rights reserved.
+                </small>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script><script src="user-session.js"></script>
+<script>fetch('api/auth/student-me').then(r=>{if(!r.ok)location.href='login.html';return r.json()}).then(d=>{document.querySelectorAll('.top-user b').forEach(e=>e.textContent=d.student.name);document.querySelectorAll('.top-user small').forEach(e=>e.textContent=d.student.email)});</script>
+
+<script src="student-session.js"></script><script src="student-payments.js"></script>
+<script src="theme.js"></script><script>
+(()=>{const key='studentride-user-nav-seen-v1';let versions={};const active=document.querySelector('.side-nav a.active,[data-page].active');const pageKey=active?.dataset.page==='tracking'?'location':active?.dataset.page==='announcement'?'announcements':active?.dataset.page;const mark=(k)=>{if(versions[k]!==undefined){try{const s=JSON.parse(localStorage.getItem(key)||'{}');s[k]=String(versions[k]);localStorage.setItem(key,JSON.stringify(s));}catch(_){}}};document.querySelectorAll('.side-nav a[data-page],.side-nav a[href]').forEach(a=>a.addEventListener('click',()=>{const k=a.dataset.page==='tracking'?'location':a.dataset.page==='announcement'?'announcements':a.dataset.page;if(['schedule','announcements','messages'].includes(k))mark(k);}));const update=async()=>{try{const r=await fetch('api/student/nav-counts',{credentials:'same-origin',cache:'no-store'});if(!r.ok)return;const d=await r.json();versions=d._versions||{};let seen={};try{seen=JSON.parse(localStorage.getItem(key)||'{}')}catch(_){}if(['schedule','announcements','messages'].includes(pageKey)&&versions[pageKey]!==undefined){seen[pageKey]=String(versions[pageKey]);try{localStorage.setItem(key,JSON.stringify(seen))}catch(_){}}Object.entries(d).forEach(([k,v])=>{if(k.startsWith('_'))return;const e=document.querySelector(`[data-nav-badge="${k}"]`);if(!e)return;const n=Number(v)||0;const version=String(versions[k]??v);const isNew=seen[k]===undefined||String(seen[k])!==version;e.textContent=n>99?'99+':n;e.hidden=n===0||!isNew;});}catch(_){}};update();setInterval(update,15000);})();
+</script>
+</body>
+</html>

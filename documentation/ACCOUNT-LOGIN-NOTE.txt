@@ -1,0 +1,7 @@
+STUDENT ACCOUNT LOGIN NOTE
+
+Student login now authenticates against student_accounts using password_hash/password_verify.
+If the account was previously created on the old static/demo login.html or sign-up.html page, it was NOT saved in MySQL and cannot log in. Register again using sign-up.php.
+If an account row exists in student_accounts but login fails, check that password_hash contains a PHP password_hash() value and is_active=1. Do not copy plaintext passwords into password_hash.
+
+Student pages remain HTML. They call the PHP API at /api/...; PHP enforces authentication on every protected data endpoint. The HTML page gate is a convenience redirect, not a replacement for API authorization.

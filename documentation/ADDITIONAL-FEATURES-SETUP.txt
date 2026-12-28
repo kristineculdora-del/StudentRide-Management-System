@@ -1,0 +1,38 @@
+STUDENTRIDE ADDITIONAL FEATURES - SETUP
+
+1. Back up the existing StudentRide folder and studentride database.
+2. Extract this ZIP and replace the project folder only after making the backup.
+3. Start Apache and MySQL in XAMPP.
+4. Open phpMyAdmin, select the existing studentride database, and import:
+   backend/database/studentride-additional-features.sql
+   This migration is additive: it adds profile image, graduating, ride-confirmation,
+   trip location, and messaging data. It does not drop existing tables.
+5. Confirm backend/config/config.php points to the correct database.
+6. Sign in as Admin. Use the new Location navigation, click Start trip, and allow
+   browser GPS access. Keep the page open while travelling. Click End trip at arrival.
+7. In Attendance, set Present/Absent and tick "Actually rode" only if the student
+   boarded the multicab. Save attendance. Only Present/Late + Actually rode records
+   on Monday-Friday are billed at PHP 70 per day.
+8. In Payments, the student chooses a billing month and submits a cash or GCash
+   payment request. GCash reference numbers appear in the admin payment ledger.
+   Admin confirms received payments using Mark Paid. Partial amounts are supported;
+   advance payments can be assigned to a future billing month.
+9. In Registration, set maximum passengers and toggle registration open/closed.
+   The server rejects new student accounts and registration submissions when closed
+   or when the capacity is reached.
+10. In Profile, click the circular avatar to upload JPG, PNG, or WEBP (max 3 MB).
+    Students can upload a photo even before approval; it is copied to the student
+    directory automatically when Admin approves the registration.
+11. Admin can message a student from Attendance. Student replies in Messages;
+    Admin reads and replies from the Messages navigation.
+
+NOTES
+- GPS requires location permission and a secure context (HTTPS or localhost).
+  Mobile browsers may pause GPS updates if the browser is backgrounded or the
+  phone screen is locked. Keep the Location page open during a trip.
+- Student live location refreshes every 10 seconds. It shows the last shared
+  coordinates on Google Maps.
+- Payments are not directly charged through GCash. The system records the
+  reference number and requires manual Admin verification.
+- Test on a backup database first. The generated ZIP has been syntax-checked,
+  but live MySQL/browser behavior must be confirmed in your XAMPP setup.

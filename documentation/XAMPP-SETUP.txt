@@ -1,0 +1,15 @@
+STUDENTRIDE XAMPP QUICK SETUP
+
+1. Extract StudentRide_Front-End to C:\xampp\htdocs\StudentRide_Front-End
+2. Start Apache and MySQL from XAMPP Control Panel.
+3. Open http://localhost/phpmyadmin
+4. Import backend/database/schema.sql
+5. Copy backend/config/config.example.php to backend/config/config.php
+6. For default XAMPP, leave host=127.0.0.1, database=studentride, username=root, password=''.
+7. Open Command Prompt:
+   cd C:\xampp\htdocs\StudentRide_Front-End
+   C:\xampp\php\php.exe backend\bin\create-admin.php "Your Name" admin@example.com "YourStrongPassword123!"
+8. Visit http://localhost/StudentRide_Front-End/admin-login.php
+
+Full details: backend/README.md
+Do not share backend/config/config.php or your administrator password.

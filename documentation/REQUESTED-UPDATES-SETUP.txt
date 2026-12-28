@@ -1,0 +1,35 @@
+STUDENTRIDE REQUESTED UPDATES — DATABASE SETUP
+
+The application code includes the requested registration fields:
+School Year, Guardian Email, and Route.
+
+For an existing StudentRide database, import this one-time migration after selecting
+the StudentRide database:
+
+    backend/database/studentride-requested-updates.sql
+
+In phpMyAdmin:
+1. Open the StudentRide database.
+2. Select the Import tab.
+3. Choose backend/database/studentride-requested-updates.sql.
+4. Click Import / Go.
+
+The migration adds only the missing parent_email and route_name columns to
+registrations and students. It does not drop or recreate existing data.
+
+The student profile photo upload uses the existing uploads/profiles directory.
+Make sure the web server has write permission to that directory.
+
+Admin Reports now exports a formal HTML report document; open the downloaded
+HTML file in a browser and print it or save it as PDF.
+
+Sex field and dashboard chart:
+For an existing database, also import this one-time migration after selecting
+StudentRide:
+
+    backend/database/add-student-sex-column.sql
+
+It adds the sex field to students and registrations without deleting records.
+The dashboard pie chart counts active students with Male or Female values.
+The user can update Sex from Profile; the value is synchronized to the linked
+student and registration records.
